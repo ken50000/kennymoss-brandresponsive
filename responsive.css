@@ -1,0 +1,344 @@
+/* =====================================================================
+   ITS KENNY MOSS: responsive layer for iPhone, iPad and desktop
+   Loaded after styles.css and book/booking.css. Desktop (1100px and up)
+   is left as designed; everything here only targets touch devices and
+   narrower screens.
+
+   Breakpoints
+     phone          up to 699px     (iPhone 16/17 393, Pro Max 440)
+     tablet         700 to 1099px   (iPad Mini 744, Air 820, Pro 1024 portrait)
+     tablet land.   1100 to 1366px  (iPad landscape: desktop layout, touch tuned)
+   ===================================================================== */
+
+:root { --nav-h: 72px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+.nav { padding-top: max(.9rem, env(safe-area-inset-top)); padding-left: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-left)); padding-right: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-right)); }
+
+/* ---------------------------------------------------------------------
+   Touch devices: no hover-only information, no sticky hover tilts
+   --------------------------------------------------------------------- */
+@media (hover: none) {
+  .sicon::after { display: none; }                       /* tooltip would stick after a tap */
+  .rel__play { opacity: 1; transform: none; }            /* play button always visible on covers */
+  .ig span { opacity: 0; }
+  .btn:hover { transform: none; box-shadow: 4px 4px 0 #000; }
+  .btn--big:hover { box-shadow: 6px 6px 0 var(--paper); }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000; }
+  .poster:hover, .rel:hover, .svc:hover, .formats li:hover, .im:hover, .fs:hover { transform: rotate(var(--tilt, 0deg)); }
+  .svc:nth-child(1):hover { transform: rotate(-1.5deg); }
+  .svc:nth-child(3):hover { transform: rotate(1.5deg); }
+  .poster:active, .im:active, .fs:active { transform: scale(.98); }
+}
+
+/* ---------------------------------------------------------------------
+   Mobile + tablet navigation (burger up to 1099px)
+   --------------------------------------------------------------------- */
+@media (max-width: 1099px) {
+  .nav__links, .nav__social { display: none; }
+  .nav__burger { display: flex; flex-direction: column; justify-content: center; gap: 4px; width: 48px; height: 48px; }
+  .mobile-menu {
+    inset: var(--nav-h) 0 0; overflow-y: auto; overscroll-behavior: contain; gap: .35rem;
+    padding: 1.6rem max(1.5rem, env(safe-area-inset-left)) calc(1.5rem + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(rgba(0,0,0,.18) 1.2px, transparent 1.6px) 0 0 / 9px 9px,
+      var(--purple);
+    border-top: 3px solid #000;
+  }
+  .mobile-menu > a { display: flex; align-items: center; min-height: 56px; font-size: clamp(2.4rem, 10vw, 3.6rem); }
+  .mobile-menu > a:not(.mobile-menu__book)::before { content: attr(data-n); font: 1rem/1 var(--marker); color: #000; margin-right: .7rem; min-width: 1.6rem; }
+  .mobile-menu > a.mobile-menu__book { margin-top: 1rem; padding: .15em .5em; min-height: 0; }
+  .mobile-menu__social { padding-top: 1.6rem; }
+  .mobile-menu__social .soc { width: 56px; height: 56px; }
+  .mobile-menu:not([hidden]) > a { animation: menuIn .35s cubic-bezier(.3,1.5,.5,1) both; }
+  .mobile-menu:not([hidden]) > a:nth-child(2) { animation-delay: .04s; }
+  .mobile-menu:not([hidden]) > a:nth-child(3) { animation-delay: .08s; }
+  .mobile-menu:not([hidden]) > a:nth-child(4) { animation-delay: .12s; }
+  .mobile-menu:not([hidden]) > a:nth-child(5) { animation-delay: .16s; }
+  .mobile-menu:not([hidden]) > a:nth-child(6) { animation-delay: .2s; }
+  @keyframes menuIn { from { opacity: 0; transform: translateX(-24px) rotate(-2deg); } }
+  /* the sticky Book me bar: a compact sticker on tablets, full width on phones */
+  .mbar {
+    display: flex; position: fixed; z-index: 60; bottom: max(1rem, env(safe-area-inset-bottom)); right: max(1.5rem, env(safe-area-inset-right)); left: auto;
+    align-items: center; justify-content: center; gap: .5em; padding: .9rem 1.8rem; border-radius: 999px; border: 2.5px solid #000;
+    background: var(--hot); color: #000; font: 1.4rem/1 var(--display); text-transform: uppercase; letter-spacing: .03em; text-decoration: none;
+    box-shadow: 4px 4px 0 #000; translate: 0 160%; transition: translate .3s ease;
+  }
+  .mbar.show { translate: 0 0; }
+  body.menu-open .mbar, html.bm-open .mbar { translate: 0 160%; }
+}
+
+/* =====================================================================
+   PHONE (up to 699px)
+   ===================================================================== */
+@media (max-width: 699px) {
+  :root { --nav-h: 70px; }
+  body { font-size: 16px; }
+  .nav { gap: 1rem; padding-bottom: .7rem; padding-top: max(.7rem, env(safe-area-inset-top)); }
+  .nav__logo { font-size: 1.3rem; }
+  .mbar { left: max(1rem, env(safe-area-inset-left)); right: max(1rem, env(safe-area-inset-right)); padding: 1rem; }
+
+  /* ---- intro: cutout band on top, name and actions below ---- */
+  .flyer { height: auto; min-height: 0; }
+  .band { position: relative; height: min(92vw, 52vh); min-height: 300px; }
+  .band__shade { background: linear-gradient(0deg, #0c0a0d 0%, rgba(12,10,13,.45) 24%, transparent 44%); }
+  .b--scrap { width: 30vw; }
+  .b--splat { width: 34vw; height: 34vw; }
+  .flyer__copy { position: relative; margin-top: -16vw; padding-bottom: 1.8rem; }
+  .flyer__title { font-size: min(17vw, 5.4rem); gap: .1em .3em; margin-bottom: 1rem; }
+  .flyer__its { font-size: 1rem; }
+  /* the identity "hashtags": one tidy row, readable size */
+  .flyer__stamps { padding-left: 0; gap: .5rem .55rem; margin-bottom: 1.4rem; flex-wrap: nowrap; }
+  .stamp { font-size: clamp(.72rem, 3.1vw, .85rem); letter-spacing: .12em; padding: .5em .6em .45em .7em; white-space: nowrap; }
+  .stamp__sep svg { width: 12px; height: 12px; }
+  .flyer__row { flex-direction: column; align-items: stretch; gap: 1.3rem; }
+  .flyer__ctas { display: grid; grid-template-columns: 1fr; gap: .9rem; }
+  .flyer__ctas .btn { width: 100%; min-height: 54px; }
+  .flyer__ctas .btn--big { font-size: 1.9rem; min-height: 64px; rotate: -1.5deg; }
+  .flyer__social { width: 100%; justify-content: center; gap: 1rem; }
+  .flyer__follow { margin-right: .4rem; }
+  .sicon { width: 54px; height: 54px; }
+
+  .ticker span { font-size: 1.25rem; }
+
+  /* ---- sections: vertical stack with intentional rhythm ---- */
+  .section { padding: 3.6rem 1.1rem; }
+  .section__head { margin-bottom: 1.6rem; }
+  .section__lede { font-size: 1.02rem; }
+  .marker { font-size: clamp(2.3rem, 11vw, 3rem); }
+
+  /* about */
+  .about__lead { font-size: 1.6rem; }
+  .about__ctas .btn { min-height: 50px; }
+  .about__ctas .link-arrow { min-height: 44px; }
+  .about__art { max-width: 340px; margin-top: 2.4rem; }
+  .about__splat { left: -8%; }
+
+  /* content: viral hits */
+  .vh { padding: 1.3rem 1rem 1.5rem; }
+  .vh-jump { gap: .7rem; }
+  .vh-jump__btn { min-height: 52px; }
+  .vh__title { font-size: clamp(2.4rem, 12vw, 3.4rem); }
+  .vh .posters { grid-template-columns: 1fr 1fr; gap: 1.6rem .9rem; }
+  .vh .poster--top { grid-column: 1 / -1; }
+  .vh .poster--top .poster__play { aspect-ratio: 5/4; }
+  .vh .poster--top .poster__views { font-size: 4rem; }
+  .vh .poster--top .poster__cap { font-size: 1rem; }
+  .vh .poster--top .poster__meta { font-size: .86rem; }
+  .poster__cap { font-size: .9rem; }
+  .poster__meta { font-size: .8rem; }
+  .poster__link { font-size: .82rem; min-height: 32px; }
+  .vh__more { gap: .6rem; }
+  .vh__more > span { width: 100%; }
+  .vh__more .pl { flex: 1 1 100%; min-height: 52px; }
+  .vh--ig .poster--wide .btn { width: 100%; }
+
+  /* metrics */
+  .reach { padding: 3.6rem 1.1rem; }
+  .reach__kicker { font-size: 1.45rem; }
+  .reach__big { font-size: clamp(5rem, 26vw, 7rem); }
+  .reach__side { width: 100%; }
+  .poster-cta { font-size: 2.1rem; }
+  .reach__stats { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+  .reach__stats li { padding: .8rem 1rem; }
+  .reach__stats li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .reach__stats .count { font-size: 2.2rem; }
+  .splat--1 { width: 70vw; height: 70vw; right: -26vw; top: -20vw; }
+
+  /* work with me */
+  .services__grid { gap: 1.4rem; }
+  .svc { padding: 1.6rem 1.3rem; }
+  .svc h3 { font-size: 2.1rem; }
+  .svc .btn { min-height: 50px; }
+
+  /* music promotion */
+  .promo { padding: 3.6rem 1.1rem; }
+  .vinyl--1 { width: 110px; height: 110px; top: 1.5%; right: -18px; }
+  .claims li { font-size: 1.35rem; }
+  .claims li:nth-child(2) { margin-left: .6rem; }
+  .packages { max-width: none; gap: 1.8rem; margin-bottom: 3.6rem; }
+  .pk { padding: 1.6rem 1.3rem 1.3rem; }
+  .pk .btn { min-height: 52px; }
+  .imagine__grid { grid-auto-columns: 86%; }
+  .promo__cta .btn--xl { width: 100%; }
+
+  /* music */
+  .music__now h3 { font-size: 1.8rem; }
+  .music__cover { width: 80px; height: 80px; }
+  .sub { font-size: 1.7rem; margin-top: 2.8rem; }
+  .sub span { display: block; margin: .5rem 0 0; }
+  .trk { padding: .6rem .8rem; gap: .7rem; }
+  .trk__play { width: 44px; height: 44px; }
+
+  /* more + footer */
+  .platform__badge { font-size: 2rem; }
+  .ig-grid { gap: .7rem; }
+  .embed--ig iframe { height: 600px; }
+  .more__social, .footer__social { flex-direction: column; align-items: stretch; }
+  .more__social .fs, .footer__social .fs { width: 100%; }
+  .footer { padding: 3rem 1.1rem calc(6.5rem + env(safe-area-inset-bottom)); }
+  .footer__nav { gap: .2rem 1.2rem; }
+  .footer__nav a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  .vm .pm__x { top: -14px; right: -6px; width: 44px; height: 44px; }
+
+  /* ---- booking: bottom sheet ---- */
+  .bm { width: 100%; max-width: 100%; margin: auto 0 0; max-height: calc(100dvh - max(.75rem, env(safe-area-inset-top))); }
+  .bm[open] { animation: sheetUp .36s cubic-bezier(.2,1.1,.4,1); }
+  @keyframes sheetUp { from { transform: translateY(100%); } }
+  .bm .flow {
+    max-height: calc(100dvh - max(.75rem, env(safe-area-inset-top))); border-radius: 20px 20px 0 0; border-bottom: 0; box-shadow: 0 -6px 0 var(--hot);
+  }
+  .bm .flow__head { padding-top: 1.6rem; border-radius: 17px 17px 0 0; }
+  .bm .flow__head::before { content: ""; position: absolute; top: .55rem; left: 50%; width: 44px; height: 5px; margin-left: -22px; border-radius: 9px; background: rgba(244,241,234,.45); }
+  .bm__x { top: .9rem; right: .8rem; width: 44px; height: 44px; }
+  .flow__title { font-size: 1.9rem; }
+  .flow__nav { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+  .flow__nav .btn { min-height: 52px; flex: 1; }
+  .flow__nav .btn--ghost-dark { flex: 0 0 auto; }
+  .flow .ci { min-height: 44px; }
+  .flow input:not([type=radio]):not([type=checkbox]), .flow select, .flow textarea { font-size: 16px; min-height: 48px; }
+
+  /* booking page */
+  .bk-hero { padding-top: 2rem; }
+  .bk-jump a { flex: 1 1 100%; justify-content: center; min-height: 52px; }
+  .svc-btn { min-height: 64px; }
+  .pf .pf__go { min-height: 52px; }
+}
+
+/* very small phones (iPhone SE and similar) */
+@media (max-width: 380px) {
+  .formats { grid-template-columns: 1fr; }
+  .flyer__stamps { flex-wrap: wrap; }
+  .vh .posters { gap: 1.4rem .7rem; }
+}
+
+/* =====================================================================
+   TABLET (700 to 1099px): iPad Mini, Air, Pro in portrait
+   ===================================================================== */
+@media (min-width: 700px) and (max-width: 1099px) {
+  :root { --nav-h: 78px; }
+  .nav { padding-block: 1rem; }
+  .nav__logo { font-size: 1.6rem; }
+  .section { padding: 5rem 2.2rem; }
+  .reach, .promo { padding: 5rem 2.2rem; }
+
+  /* intro keeps the layered desktop composition: cutouts behind the name */
+  .flyer { height: clamp(560px, calc(100svh - var(--nav-h) - 60px), 1000px); }
+  .band { position: absolute; inset: 0; height: auto; }
+  /* a shorter strip so several cutouts read across the width, not one giant face */
+  .band__track { height: min(74%, 62vw); top: 2%; bottom: auto; }
+  .band__shade { background:
+    linear-gradient(0deg, rgba(8,6,9,.97) 0%, rgba(8,6,9,.85) 30%, rgba(8,6,9,.15) 60%, transparent 74%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 2px, transparent 2px 7px); }
+  .b--scrap { width: clamp(170px, 22vw, 240px); }
+  .b--splat { width: clamp(200px, 26vw, 300px); height: clamp(200px, 26vw, 300px); }
+  .flyer__copy { position: absolute; margin-top: 0; padding: 0 2.2rem 2.4rem; }
+  .flyer__title { font-size: clamp(5rem, 12.5vw, 9rem); }
+  .flyer__its { font-size: 1.3rem; }
+  .flyer__stamps { padding-left: 0; margin-bottom: 1.6rem; }
+  .stamp { font-size: 1rem; }
+  .flyer__row { gap: 1.4rem 2rem; }
+  .flyer__social { width: auto; }
+  .flyer__ctas .btn { min-height: 54px; }
+  .btn--big { font-size: 2rem; }
+  .sicon { width: 54px; height: 54px; }
+
+  /* about: side by side, like the desktop spread */
+  .about__grid { grid-template-columns: 1.2fr .8fr; gap: 2.4rem; }
+  .about__art { max-width: none; margin: 0; }
+  .about__lead { font-size: 1.8rem; }
+
+  /* content: featured #1 hit plus a 2-up grid, as on desktop */
+  .vh .posters { grid-template-columns: 1.35fr 1fr 1fr; gap: 2rem 1.2rem; }
+  .vh .poster--top { grid-row: span 2; display: flex; flex-direction: column; }
+  .vh .poster--top .poster__play { flex: 1; aspect-ratio: auto; min-height: 380px; }
+  .vh .poster--top .poster__views { font-size: clamp(3.6rem, 7vw, 5.4rem); }
+  .vh__head .btn, .vh-jump__btn { min-height: 52px; }
+  .vh__more .pl { min-height: 52px; }
+
+  /* metrics */
+  .reach__big { font-size: clamp(7rem, 20vw, 12rem); }
+
+  /* work with me: two cards up top, the third spans as a banner */
+  .services__grid { grid-template-columns: 1fr 1fr; gap: 1.8rem; }
+  .svc:nth-child(1) { transform: rotate(-1.2deg); }
+  .svc:nth-child(2) { transform: rotate(1deg); }
+  .svc:nth-child(3) { grid-column: 1 / -1; transform: rotate(-.6deg); display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "num title btn" "num text btn"; align-items: center; gap: .4rem 1.6rem; }
+  .svc:nth-child(3) .svc__num { grid-area: num; font-size: 4.4rem; }
+  .svc:nth-child(3) h3 { grid-area: title; }
+  .svc:nth-child(3) p { grid-area: text; margin: 0; }
+  .svc:nth-child(3) .btn { grid-area: btn; align-self: center; }
+  .svc .btn { min-height: 50px; }
+
+  /* music promotion */
+  .formats { grid-template-columns: repeat(3, 1fr); }
+  .packages { grid-template-columns: 1fr 1fr; max-width: none; gap: 2rem 1.6rem; }
+  .pk--hot { transform: rotate(-1deg); }
+  .pk:nth-child(3) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.2fr; grid-template-rows: auto auto auto 1fr auto; column-gap: 2rem; }
+  .pk:nth-child(3) > * { grid-column: 1; }
+  .pk:nth-child(3) ul { grid-column: 2; grid-row: 1 / span 4; margin-top: .6rem; }
+  .pk:nth-child(3) .pk__note { grid-column: 2; }
+  .pk:nth-child(3) .btn { grid-column: 1 / -1; justify-self: start; }
+  .pk .btn { min-height: 52px; }
+  .imagine__grid { grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+  .im { grid-template-columns: 1fr; }
+  .im__vid { aspect-ratio: 16/11; }
+
+  /* music: player and artist profile side by side */
+  .music__grid { grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+  .music__artist iframe { height: 520px; }
+  .disco { grid-template-columns: repeat(3, 1fr); }
+  .tracks { grid-template-columns: 1fr 1fr; }
+  .trk { grid-template-columns: auto 1fr auto auto; }
+  .trk__n { display: none; }
+  .trk__play { width: 44px; height: 44px; }
+
+  .footer__nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer { padding-bottom: 7rem; }
+
+  /* booking: centered card with comfortable margins */
+  .bm { width: min(720px, calc(100% - 5rem)); max-height: calc(100dvh - 6rem); }
+  .bm .flow { max-height: calc(100dvh - 6rem); }
+  .flow .ci { min-height: 44px; }
+  .flow__nav .btn { min-height: 52px; }
+  .flow input:not([type=radio]):not([type=checkbox]), .flow select, .flow textarea { min-height: 48px; font-size: 16px; }
+
+  /* booking page: perform cards 2-up instead of one long column */
+  .svc-btn { min-height: 64px; }
+  .perform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.2rem; }
+  .bk-title { font-size: clamp(4rem, 11vw, 7rem); }
+}
+@media (min-width: 800px) and (max-width: 1099px) {
+  .svc-list--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc-btn { grid-template-columns: auto 1fr; gap: .4rem .8rem; }
+  .svc-btn .price-sticker { grid-column: 2; justify-self: start; }
+  .svc-btn__arrow { display: none; }
+}
+
+/* iPad Mini portrait is the narrowest tablet: ease the 3-up grids */
+@media (min-width: 700px) and (max-width: 799px) {
+  .vh .posters { grid-template-columns: 1.2fr 1fr 1fr; gap: 1.8rem 1rem; }
+  .poster { padding: .6rem .6rem .9rem; }
+  .poster__views { font-size: 2.7rem; }
+  .poster__cap { font-size: .9rem; }
+  .poster__meta { font-size: .8rem; gap: .1rem .6rem; }
+  .formats { grid-template-columns: 1fr 1fr; }
+  .disco { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* tablets in landscape and small laptops: desktop layout, roomier touch targets */
+@media (min-width: 1100px) and (max-width: 1366px) and (hover: none) {
+  .nav__links a { padding-block: .6rem; }
+  .nav__social .soc { width: 44px; height: 44px; }
+  .btn { min-height: 48px; }
+  .bm { width: min(780px, calc(100% - 6rem)); max-height: calc(100dvh - 4rem); }
+  .bm .flow { max-height: calc(100dvh - 4rem); }
+  .flow .ci { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu > a, .bm[open] { animation: none !important; }
+}
+
+@supports not (overflow: clip) { html, body { overflow-x: hidden; } }
