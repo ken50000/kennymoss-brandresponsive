@@ -541,14 +541,24 @@ dialog::backdrop { background: rgba(10, 6, 10, .78); backdrop-filter: blur(3px);
 .b--tilt-r { rotate: 6deg; translate: 0 -14%; }
 .b--tilt-l { rotate: -7deg; translate: 0 12%; }
 .b--splat { width: clamp(180px, 20vw, 320px); height: clamp(180px, 20vw, 320px); color: var(--hot); align-self: center; margin: 0 -3vw; translate: 0 -18%; }
-.b--splat-w { color: var(--paper); opacity: .85; translate: 0 20%; }
+.b--splat-w { color: var(--paper); translate: 0 -12%; }
+.b--splat-l { color: var(--lime); translate: 0 -30%; margin: 0 -1vw 0 -2vw; }
+span.b--splat { display: grid; place-items: center; flex: none; }
+span.b--splat > * { grid-area: 1 / 1; }
+span.b--splat svg { width: 100%; height: 100%; }
+.splat__word {
+  position: relative; z-index: 1; font: 400 clamp(1.5rem, 2.6vw, 2.6rem)/.9 var(--display); text-transform: uppercase; letter-spacing: .03em;
+  color: #000; text-align: center; rotate: -9deg; padding: .1em .2em;
+}
+.b--splat-w .splat__word { rotate: 7deg; color: var(--hot); -webkit-text-stroke: 1px #000; }
+.b--splat-l .splat__word { rotate: -5deg; font-size: clamp(1.3rem, 2.2vw, 2.2rem); }
 @keyframes bandDrift { to { transform: translateX(-50%); } }
 .band__shade { position: absolute; inset: 0; background:
   linear-gradient(0deg, rgba(8,6,9,.96) 0%, rgba(8,6,9,.82) 26%, rgba(8,6,9,.15) 58%, transparent 72%),
   repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 2px, transparent 2px 7px); }
 
 .flyer__copy { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 0 clamp(1rem, 4vw, 3rem) clamp(1.6rem, 4vh, 2.6rem); max-width: 1680px; margin: 0 auto; }
-.flyer__title { margin: 0 0 .9rem; display: flex; flex-wrap: wrap; align-items: flex-end; gap: .15em .35em; font: 400 clamp(3.6rem, 9vw, 9.5rem)/.86 "Rubik Dirt", var(--display); }
+.flyer__title { margin: 0 0 1.2rem; display: flex; flex-wrap: wrap; align-items: flex-end; gap: .15em .35em; font: 400 clamp(3.6rem, 9vw, 9.5rem)/.86 "Rubik Dirt", var(--display); }
 .flyer__its { align-self: flex-start; font: 1.4rem/1 var(--display); letter-spacing: .12em; background: #000; color: var(--hot); padding: .3em .55em; border: 2px solid var(--hot); rotate: -8deg; margin-right: -.1em; }
 .tiles { display: inline-flex; filter: drop-shadow(5px 6px 0 rgba(0,0,0,.85)); }
 .tile {
@@ -559,19 +569,6 @@ dialog::backdrop { background: rgba(10, 6, 10, .78); backdrop-filter: blur(3px);
 .tile--pink { background: var(--hot); }
 .tile:hover { translate: 0 -8px; }
 .flyer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; }
-
-/* identity stamps: small rubber-stamp labels under the name */
-.flyer__stamps { list-style: none; margin: 0 0 1.5rem; padding: 0 0 0 clamp(0rem, 4.6vw, 5.4rem); display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.1rem; }
-.stamp {
-  position: relative; font: .95rem/1 var(--display); text-transform: uppercase; letter-spacing: .2em; color: var(--paper);
-  padding: .5em .8em .45em .95em; border: 2px solid var(--paper); outline: 1px solid rgba(244,241,234,.45); outline-offset: 3px;
-  background: rgba(8,6,9,.55); rotate: -2.5deg;
-}
-.stamp--pink { rotate: 1.8deg; translate: 0 5px; color: var(--hot); border-color: var(--hot); outline-color: rgba(255,47,180,.45); }
-.stamp--lift { rotate: -1deg; translate: 0 -3px; }
-.stamp__sep svg { display: block; width: 15px; height: 15px; fill: var(--hot); animation: starSpin 9s linear infinite; }
-.stamp__sep:nth-child(4) svg { fill: var(--lime); animation-direction: reverse; width: 12px; height: 12px; }
-@keyframes starSpin { to { rotate: 360deg; } }
 
 /* social: compact sticker icons with a hand-drawn "follow" arrow */
 .flyer__social { display: flex; align-items: center; gap: .8rem; }
@@ -607,7 +604,6 @@ dialog::backdrop { background: rgba(10, 6, 10, .78); backdrop-filter: blur(3px);
 .flyer .band__track { opacity: 0; transition: opacity .9s ease; }
 .flyer.is-in .band__track { opacity: 1; }
 .flyer.is-in .tile { animation: tilePop .5s cubic-bezier(.3,1.8,.5,1) both; animation-delay: calc(.15s + var(--i) * 55ms); }
-.flyer.is-in .flyer__stamps { animation: fadeUp .5s .6s ease-out both; }
 .flyer.is-in .flyer__row { animation: fadeUp .5s .75s ease-out both; }
 @keyframes tilePop { from { opacity: 0; scale: 2.2; rotate: calc(var(--r) * -4); } to { opacity: 1; scale: 1; rotate: var(--r); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
@@ -622,13 +618,11 @@ dialog::backdrop { background: rgba(10, 6, 10, .78); backdrop-filter: blur(3px);
   .flyer__copy { position: relative; margin-top: -14vw; }
   .flyer__title { font-size: 15vw; }
   .flyer__its { font-size: 1rem; }
-  .flyer__stamps { padding-left: 0; gap: .5rem .7rem; margin-bottom: 1.3rem; }
-  .stamp { font-size: .78rem; letter-spacing: .14em; }
   .flyer__row { gap: 1.4rem; }
   .flyer__social { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .band__track, .stamp__sep svg { animation: none; }
+  .band__track { animation: none; }
 }
 
 /* ---------- 2. about ---------- */

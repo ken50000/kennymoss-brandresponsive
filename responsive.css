@@ -87,10 +87,9 @@ body { -webkit-tap-highlight-color: transparent; }
   .flyer__copy { position: relative; margin-top: -16vw; padding-bottom: 1.8rem; }
   .flyer__title { font-size: min(17vw, 5.4rem); gap: .1em .3em; margin-bottom: 1rem; }
   .flyer__its { font-size: 1rem; }
-  /* the identity "hashtags": one tidy row, readable size */
-  .flyer__stamps { padding-left: 0; gap: .5rem .55rem; margin-bottom: 1.4rem; flex-wrap: nowrap; }
-  .stamp { font-size: clamp(.72rem, 3.1vw, .85rem); letter-spacing: .12em; padding: .5em .6em .45em .7em; white-space: nowrap; }
-  .stamp__sep svg { width: 12px; height: 12px; }
+  /* Artist / Creator / Viral content ride the splats in the band: keep them legible */
+  .splat__word { font-size: clamp(1.35rem, 6.4vw, 1.8rem); }
+  .b--splat-l .splat__word { font-size: clamp(1.15rem, 5.4vw, 1.5rem); }
   .flyer__row { flex-direction: column; align-items: stretch; gap: 1.3rem; }
   .flyer__ctas { display: grid; grid-template-columns: 1fr; gap: .9rem; }
   .flyer__ctas .btn { width: 100%; min-height: 54px; }
@@ -209,7 +208,6 @@ body { -webkit-tap-highlight-color: transparent; }
 /* very small phones (iPhone SE and similar) */
 @media (max-width: 380px) {
   .formats { grid-template-columns: 1fr; }
-  .flyer__stamps { flex-wrap: wrap; }
   .vh .posters { gap: 1.4rem .7rem; }
 }
 
@@ -236,8 +234,8 @@ body { -webkit-tap-highlight-color: transparent; }
   .flyer__copy { position: absolute; margin-top: 0; padding: 0 2.2rem 2.4rem; }
   .flyer__title { font-size: clamp(5rem, 12.5vw, 9rem); }
   .flyer__its { font-size: 1.3rem; }
-  .flyer__stamps { padding-left: 0; margin-bottom: 1.6rem; }
-  .stamp { font-size: 1rem; }
+  .splat__word { font-size: clamp(1.9rem, 3.6vw, 2.6rem); }
+  .b--splat-l .splat__word { font-size: clamp(1.6rem, 3vw, 2.2rem); }
   .flyer__row { gap: 1.4rem 2rem; }
   .flyer__social { width: auto; }
   .flyer__ctas .btn { min-height: 54px; }

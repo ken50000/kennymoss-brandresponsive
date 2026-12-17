@@ -1,6 +1,6 @@
 # ITS KENNY MOSS: responsive website
 
-The responsive edition of the Kenny Moss site, tuned for iPhone, iPad (portrait and landscape) and desktop. It is a separate copy of [ken50000/brand-website](https://github.com/ken50000/brand-website); the original site and its repository are unchanged.
+The responsive edition of the Kenny Moss site, tuned for iPhone, iPad (portrait and landscape) and desktop. It is a separate copy of [ken50000/brand-website](https://github.com/ken50000/brand-website) (as of its PR 8); the original site and its repository are unchanged.
 
 Live: https://ken50000.github.io/kennymoss-brandresponsive/
 
