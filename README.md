@@ -8,6 +8,7 @@ Live: https://ken50000.github.io/kennymoss-brandresponsive/
 - `responsive.css` loads after the other stylesheets on both pages. Desktop (1100px and wider) keeps the original layout; the file only adds phone (up to 699px), tablet (700 to 1099px) and touch-landscape rules.
 - `responsive.js`: keeps the mobile menu flush under the nav, numbers the menu links, closes the menu on Esc or when an iPad rotates to landscape.
 - Booking pop-up: bottom sheet on phones, centered card with margins on iPads, unchanged on desktop.
+- Publishing: GitHub Pages serves the `gh-pages` branch. `.github/workflows/publish.yml` copies `main` to `gh-pages` on every push, so just push to `main`.
 - Tested at 375, 393, 440, 744, 820, 1024 (portrait), 1133, 1180, 1366 (landscape) and 1440 wide.
 
 Static site for Kenny Moss (artist, creator): Spotify music, TikTok and Instagram, and requests for features, music promotion and brand promotion.
